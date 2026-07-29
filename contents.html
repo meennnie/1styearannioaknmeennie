@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Oak & Meen - Love Website💗</title>  <!-- name on tab bar -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="favicon.ico">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Cursive:wght@400..700&family=Edu+SA+Hand:wght@400..700&family=Mali:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+</head>
+
+<style>
+:root {
+    --primary-pink: #ff85a2;
+    --soft-pink: #ffe2e2;
+    --paper-bg: #fffdf9;
+    --text-color: #5a3d46;
+}
+
+.navbar {
+position: fixed; /* อยู่บนสุดตลอดแม้เลื่อนหน้า */
+top: 0; left: 0; right: 0;
+height: 64px;
+display: flex; align-items: center; gap: 24px;
+padding: 0 20px;
+background: rgba(245, 162, 209, 0.25); /* กึ่งโปร่งใส */
+color: var(245, 162, 209, 0.25);
+border-bottom: 1px solid rgba(245, 162, 209, 0.25);
+backdrop-filter: saturate(140%) blur(6px);
+z-index: 1000;
+}
+.navbar .brand { font-weight: 700; letter-spacing: .2px; }
+.navbar nav { margin-left: auto; }
+.navbar ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; }
+.navbar a {
+  display: inline-block; padding: 10px 12px; border-radius: 10px;
+  color: var(--fg); text-decoration: none; font-weight: 500; line-height: 1;
+}
+.navbar a:hover { background: rgba(240, 226, 235, 0.562); }
+.navbar a.active { background: rgba(247, 113, 164, 0.623); color: white; }        
+
+/* ===== Section Header ===== */
+.Memories {
+    padding-top: 35px;
+    text-align: center;
+}
+
+#SomeDates {
+    font-family: "Edu SA Hand", cursive;
+    font-size: 1.95rem;
+    color: #ff2a70;
+    margin-top: 3px;
+}
+
+.subtitle {
+    color: #ff527b;
+    font-size: 1.05rem;
+    margin-bottom: 0px;
+}
+
+/* ===== Book Structure (ใหญ่ขึ้นสะใจ!) ===== */
+.book-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0px 20px 30px;
+}
+
+.book {
+    margin-top: -20px;
+    position: relative;
+    width: 95%;
+    max-width: 1100px; /* ขยายความกว้างสมุด */
+    min-height: 620px;  /* ขยายความสูงสมุด */
+    background: var(--paper-bg);
+    border-radius: 24px;
+    box-shadow: 0 20px 45px rgba(214, 51, 132, 0.2), 0 8px 20px rgba(0,0,0,0.06);
+    display: flex;
+    overflow: hidden;
+    cursor: pointer;
+    border: 12px solid #ffffff;
+    transition: transform 0.2s ease;
+    user-select: none;
+}
+
+.book:hover {
+    transform: translateY(-4px);
+}
+
+/* สันสมุดตรงกลาง */
+.book::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(to right, rgba(0,0,0,0.08), rgba(0,0,0,0.02), rgba(0,0,0,0.08));
+    z-index: 10;
+}
+
+/* หน้าสมุด (ซ้าย-ขวา) */
+.page {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: flex;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    transform: scale(0.97);
+}
+
+.page.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+}
+
+.page-left, .page-right {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.page-left {
+    border-right: 2px dashed #ffd1dc;
+    background: #fffdfa;
+}
+
+.page-right {
+    background: #ffffff;
+    text-align: center;
+    position: relative;
+}
+
+/* รูปภาพในฝั่งซ้าย (ใหญ่ขึ้น) */
+.image-gallery {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.polaroid-frame {
+    background: white;
+    padding: 12px 12px 24px 12px;
+    box-shadow: 0 6px 15px rgba(255, 133, 162, 0.25);
+    border-radius: 8px;
+    transform: rotate(-3deg);
+    transition: transform 0.3s ease;
+    max-width: 46%;
+}
+
+.polaroid-frame:nth-child(even) {
+    transform: rotate(4deg);
+}
+
+.polaroid-frame:hover {
+    transform: rotate(0deg) scale(1.06);
+    z-index: 5;
+}
+
+.polaroid-frame img {
+    width: 100%;
+    height: 300px; /* ขยายความสูงของรูป */
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* ข้อความสีชมพูในฝั่งขวา (ขยายตัวหนังสือ) */
+.memory-text {
+    font-size: 1.1rem; /* ขยายขนาดฟอนต์ */
+    line-height: 1.9;
+    color: #ff4d88; /* ตัวอักษรสีชมพูสดใส */
+    font-weight: 600;
+    padding: 0 20px;
+}
+
+.page-number {
+    position: absolute;
+    bottom: 20px;
+    right: 25px;
+    font-size: 0.95rem;
+    color: #ff85a2;
+    font-weight: 600;
+}
+
+/* ปุ่มไปหน้าสุดท้ายหลังจากอ่านครบ */
+.final-action {
+    margin-top: 25px;
+    display: none;
+}
+
+.btn-next-page {
+    background: #ff3366;
+    color: white;
+    text-decoration: none;
+    padding: 14px 35px;
+    border-radius: 30px;
+    font-size: 1.15rem;
+    font-weight: 600;
+    box-shadow: 0 6px 20px rgba(255, 51, 102, 0.35);
+    transition: all 0.2s;
+    display: inline-block;
+}
+
+.btn-next-page:hover {
+    background: #e02050;
+    transform: translateY(-3px);
+}
+
+/* Responsive สำหรับมือถือ */
+@media (max-width: 850px) {
+    .book {
+        flex-direction: column;
+        min-height: 650px;
+    }
+    .book::after { display: none; }
+    .page { flex-direction: column; }
+    .page-left {
+        border-right: none;
+        border-bottom: 2px dashed #ffd1dc;
+        padding: 20px;
+    }
+    .polaroid-frame img { height: 180px; }
+    .memory-text { font-size: 1.1rem; }
+    .navbar { gap: 8px; }
+    .navbar a { padding: 6px 10px; font-size: 0.85rem; }
+}
+</style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="brand">Oak & Meennie 💗</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="timeline.html">Timeline</a></li>
+                <li><a href="Reasons.html">Reasons</a></li>
+                <li><a class="active" href="contents.html">Memories</a></li>
+                <li><a href="contact-me.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="Memories">
+        <h3 id="SomeDates">Some Lovely Dates👫</h3>
+        <p class="subtitle">✨ กดที่สมุดความจำเพื่อดู 1 ปีที่ผ่านมาของเราสิ้ ✨</p>
+    </div>
+
+    <div class="book-wrapper">
+        <!-- ตัวสมุดขนาดใหญ่ (คลิกฝั่งขวาเพื่อเปิดหน้าต่อไป / คลิกฝั่งซ้ายเพื่อย้อนกลับ) -->
+        <div class="book" id="memoryBook" onclick="handleBookClick(event)">
+            
+            <!-- Page 1 -->
+            <div class="page active">
+                <div class="page-left">
+                    <div class="image-gallery">
+                        <div class="polaroid-frame"><img src="images/mother cows.jpg" alt="Mother Cows"></div>
+                        <div class="polaroid-frame"><img src="images/สวน 100.jpg" alt="สวน 100 ปี"></div>
+                    </div>
+                </div>
+                <div class="page-right">
+                    <div class="memory-text">บรรทัดทอง ไปกิน Mother Cows หลังกินนัมบะ</div>
+                    <div class="memory-text">อิ่มมากกก ละก้ไปนั่งเล่นสวน 100 ปี </div>
+                    <div class="memory-text">มีนชอบม้ากกก ชอบคนที่ไปด้วย 🍦✨</div>
+                    <div class="page-number">1 / 18</div>
+                </div>
+            </div>
+
+            <!-- Page 2 -->
+            <div class="page">
+                <div class="page-left">
+                    <div class="image-gallery">
+                        <div class="polaroid-frame"><img src="images/movie night - สุสานคนเป็น.jpg" alt="Movie Night"></div>
+                        <div class="polaroid-frame"><img src="images/บ้านลม.png" alt="บ้านลม"></div>
+                    </div>
+                </div>
+                <div class="page-right">
+                    <div class="memory-text">ไปดูหนังด้วยกัน ช่วงนั้นบ้าดูหนังกันมาก</div>
+                    <div class="memory-text">ละก้ไปเล่นบ้านลมกะเทอ จุ้บๆเทอวันแรกด้วย</div>
+                    <div class="memory-text">เทอบอกโอ๊คจูเนียร์โด่เฉยเลย น่ากัวๆๆๆๆ 🎬🍿</div>
+                    <div class="page-number">2 / 18</div>
+                </div>
+            </div>
+
+            <!-- Page 3 -->
+            <div class="page">
+                <div class="page-left">
+                    <div class="image-gallery">
+                        <div class="polaroid-frame"><img src="images/Exercise.jpg" alt="Exercise"></div>
+                        <div class="polaroid-frame"><img src="images/Exercise check.jpg" alt="Exercise Check"></div>
+                    </div>
+                </div>
+                <div class="page-right">
+                    <div class="memory-text">พอเค้าเริ่มทำงาน เราก้ไปออกกำลังด้วยกันทุกวันเลย</div>
+                    <div class="memory-text">เราจะเฮลตี้ไปด้วยกันคั้บ ปั้นหุ่นเสวกันนนนๆ🦾🔥</div>
+                    <div class="memory-text">เทอภูมิใจมั้ยที่เค้าตั้งใจมาได้ขนาดนี้ เห็นการเปลี่ยนแปลงของหุ่นด้วยย</div>
+                    <div class="page-number">3 / 18</div>
+                </div>
+            </div>
+
+            <!-- Page 4 -->
+            <div class="page">
+                <div class="page-left">
+                    <div class="image-gallery">
+                        <div class="polaroid-frame"><img src="images/dindin.jpg" alt="Din Din"></div>
+                        <div class="polaroid-frame"><img src="images/Commons.jpg" alt="The Commons"></div>
+                    </div>
+                </div>
+                <div class="page-right">
+                    <div class="memory-text">ออกกำลังเสดก้หม่ำๆ หม่ำๆไม่หยุด ก้มันอร่อยนินา ชาบู ปิ้งย่าง ของโปรด 🥩🍲</div>
+                    <div class="page-number">4 / 18</div>
+                </div>
+            </div>
+
+            <!-- Page 5 -->
+            <div class="page">
+                <div class="page-left">
+                    <div class="image-gallery">
+                        <div class="polaroid-frame"><img src="images/คลองบางหลวง.jpg" alt="คลองบางหลวง"></div>
+                        <div class="polaroid-frame"><img src="images/คลองบางหลวง2.jpg" alt="คลองบางหลวง 2"></div>
+                    </div>
+                </div>
+                <div class="page-right">
+                    <div class="memory-text">คลองบางหลวง พาเทอไปทำอะไรที่ไม่ถนัด🎨🎨</div>
+                    <div class="memory-text">แต่เทอก้พยายามสุดๆเลย เทอน่ารักมากๆวันนั้🤏</div>
+                    <div class="page-number">5 / 18</div>
+                </div>
+            </div>
+
+            <!-- Page 6 -->
+            <div class="page">
+                <div class="page-left">
+                    <div class="image-gallery">
+                        <div class="polaroid-frame"><img src="images/บางกระเจ้า.jpg" alt="บางกระเจ้า"></div>
+                        <div class="polaroid-frame"><img src="images/บางกระเจ้า2.jpg" alt="บางกระเจ้า 2"></div>
+                    </div>
+                </div>
+                <div class="page-right">
+                    <div class="memory-text">บางกระเจ้า one-day trip ปั่นจักรยาน สนุกสุ้ดๆ</div>
+                    <div class="memory-text">เค้าเหมือนคนจีนชิชุเลยมั้ย 🚲🍃</div>
+                    <div class="page-number">6 / 18</div>
+                </div>
+            </div>
+
+            <!-- Page 7 -->
+            <div class="page">
+                <div class="page-left">
+                    <div class="image-gallery">
+                        <div class="polaroid-frame"><img src="images/หัวหิน.jpg" alt="หัวหิน"></div>
+                        <div class="polaroid-frame"><img src="images/หัวหิน2.jpg" alt="หัวหิน 2"></div>
+                    </div>
+                </div>
+                <div class="page-right">
+                    <div class="memory-text">หัวหิน ไปกะชมรมปิงปองมอเค้า เทอกลมกลืนสุดๆ เพื่อนๆชอบคุยกะเทอชิชุ เปนแฟนกันทริปนี้เร้ย 🌊💖</div>
+                    <div class="page-number">7 / 18</div>
+                </div>
+            </div>
+
+            <!-- Page 8 -->
+            <div class="page">
+                <div class="page-left">
+                    <div class="image-gallery">
+                        <div class="polaroid-frame"><img src="images/บน donky.jpg" alt="Donki"></div>
+                        <div class="polaroid-frame"><img src="images/บน donky2.jpg" alt="Donki 2"></div>
+                    </div>
+                </div>
+                <div class="page-right">
+                    <div class="memory-text">ไปเล่นที่เล่นบน donky จำชื่อไม่ได้ ที่มันเป็นหลายๆกีฬาให้เล่น + game zone 🎮🏆</div>
+                    <div class="memory-text">สนุกชิชุ แต่เค้าชนะเทอแค่กีฬาเดียวชิชุ งอนนน</div>
+                    <div class="page-number">8 / 18</div>
+                </div>
+            </div>
+
+            <!-- Page 9 -->
+            <div class="page">
+                <div class="page-left">
+                    <div class="image-gallery">
+                        <div class="polaroid-frame"><img src="images/ลอยกระทง.jpg" alt="ลอยกระทง"></div>
+                        <div class="polaroid-frame"><img src="images/ลอยทง.jpg" alt="ลอยกระทง 2"></div>
+                    </div>
+                </div>
+                <div class="page-right">
+                    <div class="memory-text">ลอยกระทงตามเทศกาลสะหน่อย เทอแวะมาแค่ลอยเสดก้กลับ น่ารักชิชุ ขอบคุณนะคั้บ 🌕🪷</div>
+                    <div class="page-number">9 / 18</div>
+                </div>
+            </div>
+
+            <!-- Page 10 -->
+            <div class="page">
+                <div class="page-left">
+                    <div class="image-gallery">
+                        <div class="polaroid-frame"><img src="images/ครอบครัวโอ๊ค.jpg" alt="ครอบครัว"></div>
+                        <div class="polaroid-frame"><img src="images/ครอบครัวโอ๊ค2.jpg" alt="ครอบครัว 2"></div>
+                    </div>
+                </div>
+                <div class="page-right">
+                    <div class="memory-text">ครอบครัว ตั้งสุวรรณศรี ชิ้ชุ้วววววว 👨‍👩‍👧‍👦❤️</div>
+                    <div class="page-number">10 / 18</div>
+                </div>
+            </div>
+
+            <!-- Page 11 -->
+            <div class="page">
+                <div class="page-left">
+                    <div class="image-gallery">
+                        <div class="polaroid-frame"><img src="images/คริสมาส.jpg" alt="คริสมาสต์"></div>
+                        <div class="polaroid-frame"><img src="images/คริสมาส2.jpg" alt="คริสมาสต์ 2"></div>
+                    </div>
+                </div>
+                <div class="page-right">
+                    <div class="memory-text">คริสมาส พาเทอไปดิสนีย์แลนด์ไทยแลนด์555 🎄✨</div>
+                    <div class="memory-text">ในรูปเราสองคนยิ้มกว้างเลยน้าา</div>
+                    <div class="page-number">11 / 18</div>
+                </div>
+            </div>
+
+            <!-- Page 12 -->
+            <div class="page">
+                <div class="page-left">
+                    <div class="image-gallery">
+                        <div class="polaroid-frame"><img src="images/ปีใหม่.jpg" alt="ปีใหม่"></div>
+                        <div class="polaroid-frame"><img src="images/ปีใหม่ staycation.jpg" alt="Staycation"></div>
+                    </div>
+                </div>
+                <div class="page-right">
+                    <div class="memory-text">ปีใหม่แล้ววว เทอพาไปบ้านเพื่อนเทอ ลบล้างที่เทอโดยปฎิเสธปีที่แล้ว ละก้ไป staycation ชอบชิชุ เหมือนไม่ใช่กรุงเทพ แลกของขวัญกันด้วยเทอจำได้มั้ยคืออะไร มู้ดดีมาก อยากไปอีก 🎁🎉</div>
+                    <div class="page-number">12 / 18</div>
+                </div>
+            </div>
+
+            <!-- Page 13 -->
+            <div class="page">
+                <div class="page-left">
+                    <div class="image-gallery">
+                        <div class="polaroid-frame"><img src="images/วาเลนไทน.jpg" alt="วาเลนไทน์"></div>
+                        <div class="polaroid-frame"><img src="images/วาเลนไทน์.jpg" alt="วาเลนไทน์ 2"></div>
+                    </div>
+                </div>
+                <div class="page-right">
+                    <div class="memory-text">วาเลนไทน์ เอาดอกไม้ให้เทอกะมาม๊าด้วย มาม๊าเทอก้กลับมาจากเมกาแร้ว!! 🌹💐</div>
+                    <div class="page-number">13 / 18</div>
+                </div>
+            </div>
+
+            <!-- Page 14 -->
+            <div class="page">
+                <div class="page-left">
+                    <div class="image-gallery">
+                        <div class="polaroid-frame"><img src="images/วันเกิด.jpg" alt="วันเกิด"></div>
+                        <div class="polaroid-frame"><img src="images/วันเกิด26.jpg" alt="วันเกิด 2"></div>
+                    </div>
+                </div>
+                <div class="page-right">
+                    <div class="memory-text">วันเกิดเค้ากะเทอ ไปปั้นดินเผากัน จนตอนนี้ก้ยังไม่ได้ไปเอา เทอให้ของขวัญเค้าด้วย แพงมากๆๆ ส่วนที่เค้าให้เทอเทอก้ไม่ค่อยใส่ เสื้อโอ๊คไง 🎂🏺</div>
+                    <div class="page-number">14 / 18</div>
+                </div>
+            </div>
+
+            <!-- Page 15 -->
+            <div class="page">
+                <div class="page-left">
+                    <div class="image-gallery">
+                        <div class="polaroid-frame"><img src="images/สงกราน26.jpg" alt="สงกรานต์"></div>
+                        <div class="polaroid-frame"><img src="images/สงกราน2026.jpg" alt="สงกรานต์ 2"></div>
+                    </div>
+                </div>
+                <div class="page-right">
+                    <div class="memory-text">สงกราน 2026 ขอบคุณที่เทอดูแลเค้าตอนอ้วกนะ เทอไปดูวันมิลที่เทอชอบเถอะ</div>
+                    <div class="memory-text">ขนาดเมาเค้ายังรู้ว่าเทออยากดู55555 💦💦</div>
+                    <div class="page-number">15 / 18</div>
+                </div>
+            </div>
+
+            <!-- Page 16 -->
+            <div class="page">
+                <div class="page-left">
+                    <div class="image-gallery">
+                        <div class="polaroid-frame"><img src="images/Japan.jpg" alt="Japan"></div>
+                        <div class="polaroid-frame"><img src="images/Japan2.jpg" alt="Japan 2"></div>
+                    </div>
+                </div>
+                <div class="page-right">
+                    <div class="memory-text">Japan trip!!! ไปต่างประเทศด้วยกันครั้งแรก ไปเจอไอซ์ที่ญี่ปุ่น ไอซ์ก้ยอมรับเค้าชิชุเลยใช่มั้ยยย 🌸✈️</div>
+                    <div class="page-number">16 / 18</div>
+                </div>
+            </div>
+
+            <!-- Page 17 -->
+            <div class="page">
+                <div class="page-left">
+                    <div class="image-gallery">
+                        <div class="polaroid-frame"><img src="images/เกาะล้าน.jpg" alt="เกาะสีชัง"></div>
+                        <div class="polaroid-frame"><img src="images/เกาะล้าน2.jpg" alt="เกาะสีชัง 2"></div>
+                    </div>
+                </div>
+                <div class="page-right">
+                    <div class="memory-text">ไปเกาะสีชังกะมาม๊า ระหว่างทางอาจจะเจออุปสรรคไปหน่อย แต่มปรนะ ได้ใช้เวลาร่วมกัน 🏝️⛵</div>
+                    <div class="page-number">17 / 18</div>
+                </div>
+            </div>
+
+            <!-- Page 18 -->
+            <div class="page">
+                <div class="page-left">
+                    <div class="image-gallery">
+                        <div class="polaroid-frame"><img src="images/เกาะเต่า.jpg" alt="เกาะเต่า"></div>
+                        <div class="polaroid-frame"><img src="images/เกาะเต่า2.jpg" alt="เกาะเต่า 2"></div>
+                    </div>
+                </div>
+                <div class="page-right">
+                    <div class="memory-text">เกาะเต่า!!!! บอกเลยว่าเปนทริปที่เค้าชอบที่สุดตั้งแต่ผ่านมา สนุกอ่ะ ละไปกันเองที่ไกลๆ อนาคตอยากมีทริปเพิ่มอีกเยอะๆเลย มาสร้างความทรงจำดีดีด้วยกันนะหมูจ้วน 🐢🌊</div>
+                    <div class="page-number">18 / 18</div>
+                </div>
+            </div>
+
+            <!-- Last Page -->
+            <div class="page">
+                    <div class="page-left">
+                        <div class="memory-text">
+                        <h4><strong>เค้ารักเทอมากๆเลยนะ ขอบคุณที่อยู่สร้าง</strong></h4>
+                        <h4><strong>ความทรงจำดีๆมาด้วยกันตลอด 1 ปี</strong></h4>
+                        <h4><strong>อยู่สร้างความทรงจำดีๆด้วยกันเพิ่ม</strong></h4>
+                        <h4><strong>ไปนานๆเลยน้าชิชุ💗</strong></h4>
+                        </div>
+                    </div>
+                    <div class="page-right">
+                        <a href="contact-me.html" class="btn-next-page">เป็นไงบ้างความทรงจำของเรา💗 ➔</a>
+                    </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        let currentPage = 0;
+        const pages = document.querySelectorAll('.page');
+        const totalPages = pages.length;
+        const finalAction = document.getElementById('finalAction');
+
+        function handleBookClick(event) {
+            const book = document.getElementById('memoryBook');
+            const rect = book.getBoundingClientRect();
+            const clickX = event.clientX - rect.left;
+            const bookWidth = rect.width;
+
+            // ถ้ากดฝั่งขวาของสมุด -> ไปหน้าถัดไป
+            if (clickX > bookWidth / 2) {
+                if (currentPage < totalPages - 1) {
+                    currentPage++;
+                    updatePages();
+                }
+            } 
+            // ถ้ากดฝั่งซ้ายของสมุด -> ย้อนกลับหน้าก่อนหน้า
+            else {
+                if (currentPage > 0) {
+                    currentPage--;
+                    updatePages();
+                }
+            }
+        }
+
+        function updatePages() {
+            pages.forEach((page, index) => {
+                if (index === currentPage) {
+                    page.classList.add('active');
+                } else {
+                    page.classList.remove('active');
+                }
+            });
+
+            // แสดงปุ่ม Next ไปหน้าถัดไปเมื่อเปิดถึงหน้าสุดท้าย
+            if (currentPage === totalPages - 1) {
+                finalAction.style.display = 'block';
+            } else {
+                finalAction.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
