@@ -1,0 +1,245 @@
+/* ===== Navbar (fixed to top, visibleทุกหน้า) ===== */
+.navbar {
+  position: fixed; /* อยู่บนสุดตลอดแม้เลื่อนหน้า */
+  top: 0; left: 0; right: 0;
+  height: 64px;
+  display: flex; align-items: center; gap: 24px;
+  padding: 0 20px;
+  background: rgba(245, 162, 209, 0.25); /* กึ่งโปร่งใส */
+  color: var(245, 162, 209, 0.25);
+  border-bottom: 1px solid rgba(245, 162, 209, 0.25);
+  backdrop-filter: saturate(140%) blur(6px);
+  z-index: 1000;
+}
+.navbar .brand { font-weight: 700; letter-spacing: .2px; }
+.navbar nav { margin-left: auto; }
+.navbar ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; }
+.navbar a {
+  display: inline-block; padding: 10px 12px; border-radius: 10px;
+  color: var(--fg); text-decoration: none; font-weight: 500; line-height: 1;
+}
+.navbar a:hover { background: rgba(240, 226, 235, 0.562); }
+.navbar a.active { background: rgba(247, 113, 164, 0.623); color: white; }        
+
+/* ===== Page layout ===== */
+.main {
+  padding: 92px 20px 60px; /* เผื่อพื้นที่สูงกว่า navbar เพื่อไม่ให้คอนเทนต์โดนทับ */
+  max-width: 1024px; margin: 0 auto;
+}
+.hero { padding: 24px; border: 1px solid #e2e8f0; border-radius: 16px; background: #ffffff; }
+
+/* ===== Responsive ===== */
+@media (max-width: 720px) {
+  .navbar { gap: 12px; }
+  .navbar .brand { font-size: 15px; }
+  .navbar ul { gap: 4px; }
+  .navbar a { padding: 8px 10px; font-size: 14px; }
+}
+        
+        
+        body { 
+            background-color: #FFE2E2;  
+            font-family: "Mali", cursive;
+            margin: 0;
+            text-align: center;
+        }
+
+        hr {
+            border-style: none;
+            border-top-style: dotted;  
+            border-color: #F6AAD0; 
+            border-width: 5px;
+            width: 5%;
+        }
+
+
+        h1 {
+            color: #f03e70;
+            font-family: "Edu NSW ACT Cursive", cursive;
+            font-size: 2.5rem; 
+            /*100% = 1em = 16px*/ 
+            /*ใช้ %/em เพื่อเวลาซูมเว็บ font size จะได้เปลี่ยนตามขนาดเว็บ*/
+            /*❗ แต่ font size มันจะไปเพิ่มจาก parents ด้วย เช่น ใส่ font size ใน body ด้วย h1 เราก้จะเพิ่มไปอีกจากแค่ 2.5em เดิมที่กำหนดใน h1*/
+            /*💡ถ้าจะให้ ignore parent ให้ใช้ rem แทน*/
+            margin: 0 auto 10px auto; /*top right buttom left*/ /*use auto to keep it to center*/
+        }
+
+        h3 {
+            font-family: "Edu SA Hand", cursive;
+        }
+
+        h4 {
+            font-size: 1.35rem;
+        }
+
+        p {
+            color: hotpink;
+            font-size: 0.9375rem;
+            margin-bottom: 10px;
+        }
+
+        img {
+            border-radius: 5%;
+        }
+
+        thead {
+            margin-top: 100px;
+        }
+
+        th {
+            height: 40px;
+            font-size: 0.9375rem;
+        }
+
+        tr {
+            height: 30px;
+            text-align: center;
+            font-size: 0.9375rem;
+        }
+
+/***********************************class selectors*********************************/
+
+/* ใช้เวลาอยากแยกสิ่งต่างๆ คือถ้าด้านบนมันจะทำให้เหมือนกันหมดทั้ง body  
+แต่อันนี้พอแยก class (ไปเขียน class ตรงหน้า html ด้วย) ละจะเลือก style ของแต่ละ class ได้*/
+
+.top-container {
+    position: relative;
+    z-index: 1;
+    padding-top: 150px;
+    padding-bottom: 100px;
+    height: 700px;
+}
+
+.introduce-table {
+    position: relative;
+    margin-left: auto;
+    margin-right: auto;
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+
+.heartsbg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 800px;      /* ความสูงคงที่ */
+    width: auto;        /* ปรับความกว้างตามสัดส่วนภาพ */
+    object-fit: cover;  /* ปรับให้ภาพพอดีกับกรอบโดยไม่บี้ */
+    z-index: 0;
+    opacity: 0.7;
+}
+
+.IG {
+    width: 70px;
+    height: 25px;
+    border: none;
+    border-radius: 10px;
+    color: #ffffff;
+    background-color: rgb(255, 172, 199);
+}
+
+.IG:hover {
+    color: rgb(248, 139, 175);
+    background-color: #d8c1f7;
+}
+
+.GO {
+    width: 100px;
+    height: 35px;
+    border: none;
+    border-radius: 10px;
+    color: #ffffff;
+    background-color: hotpink;
+}
+
+.GO:hover {
+    color: hotpink;
+    background-color: #cea9ff;
+}
+
+.middle-container {
+    margin-top: 65px;
+    background-color: #F4F8D3;
+    width: 100%;
+    position: relative;
+
+}
+
+.TimelineTable {
+    position: relative;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.bottom-container {
+    background-color: #e7cffc;
+    width: 100%;
+}
+
+.LetterButton {
+    background-color: rgb(236, 215, 255);
+    border: none;
+}
+
+.LetterButton:hover {
+    background-color: #cea9ff;
+}
+
+.Dates {
+    background-color: rgb(245, 139, 245);
+}
+
+.Story {
+    background-color: rgb(190, 134, 243);
+}
+
+.dates {
+    background-color: rgb(255, 212, 255);
+}
+
+.story {
+    background-color: rgb(236, 215, 255);
+    position: absolute;
+    top: 70%;
+    left: 2%;
+}
+
+.Reasons {
+    margin-block-end: 65px;
+    margin-block-start: 65px;
+}
+
+.Memories {
+    margin-block-end: 65px;
+    margin-block-start: 65px;
+}
+
+.Contact {
+    margin-block-end: 65px;
+    margin-block-start: 65px;
+}
+
+/***********************************id selectors*********************************/
+
+/*คล้าย class แต่ id คือต่อให้ข้างบนจะกำหนดแล้ว ใช้ id มันก้จะ ignore ให้*/
+/*ใน class มีหลาย class ได้ แต่ id ไม่ได้ เช่น 
+class = "class1 class2" 
+id = "id"
+*/
+
+#Baby {
+    color: #ee5f87;
+    font-size: 1.25rem;
+    margin-top: 0;
+}
+
+#Timeline, #Reasons, #Rates {
+    color: hotpink;
+    font-size: 1.875rem;
+}
+
+#SomeDates {
+    color: #c361fc;
+    font-size: 1.875rem;
+}
